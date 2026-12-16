@@ -13,3 +13,10 @@ Changes to the original brief and other choices worth a written reason.
 | D7 | Added the SFT-extra control | Without it, a GRPO gain could be an extra-data gain. |
 | D8 | Added a `wrong_span` error category | See SPEC.md section 9. |
 | D9 | KL reference = merged SFT model | TRL computes the reference by disabling the active adapter. Merging SFT first makes "adapter off" mean SFT. |
+| D10 | Gradient checkpointing in both stages; GRPO accumulates 8 micro-batches of 16 completions | Under the 75% VRAM cap, long batches ran out of memory in both stages (stored activations, about 2.4 MB per token here). Checkpointing recomputes them in the backward pass; 16 prompts and 8 completions per step are unchanged. |
+| D11 | Constant learning rate for GRPO | SPEC fixes no schedule. The Trainer default decays linearly to zero, which would make the 200-step pilot unlike the first 200 steps of a 500-step run. |
+| D12 | Checkpoint sampling defaults switched off | The pinned Qwen2.5 `generation_config.json` sets `repetition_penalty=1.1`, `top_k=20`, `top_p=0.8`. A repetition penalty punishes copying words from the input, which is the task. |
+
+Note on clip epsilon: with one optimizer step per generated batch, TRL uses a
+probability ratio of exactly 1, so the 0.2 clip in SPEC never activates. The update
+is a policy gradient with a group-mean baseline, group-std scaling and a KL penalty.

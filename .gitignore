@@ -5,3 +5,5 @@ data/splits/
 runs/
 logs/
 *.safetensors
+.conda/
+repro/
