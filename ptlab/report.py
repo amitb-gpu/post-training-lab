@@ -14,6 +14,7 @@ MARGIN_POINTS = 2.0
 ARMS = {"base": "Base", "sft": "LoRA SFT", "grpo": "SFT + GRPO", "sftx": "SFT-extra (control)"}
 SEEDS = (0, 1, 2)
 FAILURE_SEED = 13
+SENSITIVITY_RUN = "sft_e5_s0"
 
 
 def mean(values):
@@ -94,6 +95,14 @@ def summarise(out_dir):
         "H1_grpo_over_sft": h1,
         "H2_sft_over_base": {"delta_points": round(gain, 2), "pass": gain >= 10},
     }
+    if (eval_dir / f"{SENSITIVITY_RUN}.preds.jsonl").exists():  # SPEC section 11
+        longer = score(read_preds(eval_dir, SENSITIVITY_RUN, rows), golds)
+        summary["sensitivity_sft_5_epochs_seed0"] = {
+            "micro_f1": longer["micro"]["f1"],
+            "json_validity": longer["json_validity"],
+            "minus_sft_seed0_points": round(100 * (longer["micro"]["f1"] - scores["sft_s0"]["micro"]["f1"]), 2),
+            "grpo_seed0_minus_this_points": round(100 * (scores["grpo_s0"]["micro"]["f1"] - longer["micro"]["f1"]), 2),
+        }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     (out_dir / "table.md").write_text(table(summary))
 

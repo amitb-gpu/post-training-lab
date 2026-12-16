@@ -194,4 +194,9 @@ pilot.
 
 ## 11. Changes after first commit
 
-None yet.
+**2026-12-15, after SFT selection, before any GRPO pilot or run.** The chosen epoch
+count (3) is the top of the {1, 2, 3} grid and `val` micro F1 was still rising (76.9,
+77.5, 78.2), so the SFT baseline may be under-trained. The baseline and H1 are
+unchanged. Added: one descriptive run, SFT with 5 epochs at seed 0, evaluated on
+`val` and `test`. If it reaches the SFT+GRPO score, a GRPO gain cannot be called an
+advantage over supervised training.

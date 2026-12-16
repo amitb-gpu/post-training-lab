@@ -18,6 +18,7 @@ GRPO_STEPS = 500
 PILOT_STEPS = 200
 SEEDS = (0, 1, 2)
 STAGES = ("sft", "grpo", "sftx", "test")
+SENSITIVITY_EPOCHS = 5  # SPEC section 11
 
 
 class Run:
@@ -95,6 +96,9 @@ class Run:
             name = f"sftx_s{seed}"
             self.train(name, "train_sft", "--stage", "sft_extra", "--epochs", epochs, "--seed", seed)
             self.evaluate("val", name, [self.adapter(name)])
+        name = f"sft_e{SENSITIVITY_EPOCHS}_s0"
+        self.train(name, "train_sft", "--stage", "sft", "--epochs", SENSITIVITY_EPOCHS, "--seed", 0)
+        self.evaluate("val", name, [self.adapter(name)])
 
     def test(self):
         self.evaluate("test", "base", [], latency=True)
@@ -103,6 +107,8 @@ class Run:
             self.evaluate("test", f"sft_s{seed}", [sft], latency=seed == 0)
             self.evaluate("test", f"grpo_s{seed}", [sft, self.adapter(f"grpo_s{seed}")], latency=seed == 0)
             self.evaluate("test", f"sftx_s{seed}", [self.adapter(f"sftx_s{seed}")], latency=seed == 0)
+        name = f"sft_e{SENSITIVITY_EPOCHS}_s0"
+        self.evaluate("test", name, [self.adapter(name)])
         print(table(summarise(self.out)))
 
 

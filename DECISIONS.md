@@ -20,3 +20,7 @@ Changes to the original brief and other choices worth a written reason.
 Note on clip epsilon: with one optimizer step per generated batch, TRL uses a
 probability ratio of exactly 1, so the 0.2 clip in SPEC never activates. The update
 is a policy gradient with a group-mean baseline, group-std scaling and a KL penalty.
+
+| # | Decision | Reason |
+|---|---|---|
+| D13 | Added a 5-epoch SFT sensitivity run (seed 0) | The selected 3 epochs sit at the edge of the preregistered grid. See SPEC section 11. |
