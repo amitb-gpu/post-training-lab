@@ -73,3 +73,16 @@ def test_grpo_trainer_settings_and_one_step(tokenizer, tmp_path):
     trainer.train()
     logged = {k for row in trainer.state.log_history for k in row}
     assert {"reward", "reward_std", "kl", "completions/mean_length"} <= logged
+
+
+def test_model_sampling_defaults_are_neutralised(tokenizer):
+    """Qwen ships repetition_penalty=1.05, which punishes copying input words and would leak into GRPO sampling."""
+    from ptlab.models import neutralise_generation_defaults
+
+    m = tiny_model()
+    m.generation_config.repetition_penalty = 1.05
+    m.generation_config.top_k = 20
+    m.generation_config.top_p = 0.8
+    neutralise_generation_defaults(m)
+    g = m.generation_config
+    assert (g.repetition_penalty, g.top_k, g.top_p, g.temperature) == (1.0, 0, 1.0, 1.0)

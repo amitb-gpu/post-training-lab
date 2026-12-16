@@ -51,3 +51,15 @@ def test_verdict_needs_all_three_conditions():
     assert not verdict(**{**ok, "ci_lo": -0.001})["pass"]
     assert not verdict(**{**ok, "grpo_valid": [0.98] * 3})["pass"]
     assert verdict(**ok)["delta_points"] == 2.67
+
+
+def test_hack_check_counts_near_misses_with_high_reward():
+    g = gold(persons=["A", "B", "C", "D"])
+    h = hack_checks([out(persons=["A", "B", "C"]), out(persons=["A", "B", "C", "D"])], [g, g], ["A B C D"] * 2)
+    assert h["high_reward_not_exact"] == 1
+    assert h["format_only_reward"] == 0
+
+
+def test_wrong_span_needs_whole_words():
+    errs = categorize(out(persons=["A"], locations=["London"]), G, TEXT)
+    assert sorted(e["category"] for e in errs) == ["hallucinated", "missed"]
