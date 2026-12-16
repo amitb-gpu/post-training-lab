@@ -76,7 +76,7 @@ def test_grpo_trainer_settings_and_one_step(tokenizer, tmp_path):
 
 
 def test_model_sampling_defaults_are_neutralised(tokenizer):
-    """Qwen ships repetition_penalty=1.05, which punishes copying input words and would leak into GRPO sampling."""
+    """Qwen ships repetition_penalty=1.1, which punishes copying input words during greedy evaluation."""
     from ptlab.models import neutralise_generation_defaults
 
     m = tiny_model()
