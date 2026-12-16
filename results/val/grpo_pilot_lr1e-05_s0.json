@@ -1,0 +1,56 @@
+{
+ "n": 1000,
+ "json_validity": 1.0,
+ "strict_validity": 1.0,
+ "micro": {
+  "tp": 2045,
+  "fp": 584,
+  "fn": 512,
+  "precision": 0.7778623050589578,
+  "recall": 0.7997653500195542,
+  "f1": 0.7886617817200154
+ },
+ "per_type": {
+  "persons": {
+   "tp": 494,
+   "fp": 68,
+   "fn": 71,
+   "precision": 0.8790035587188612,
+   "recall": 0.8743362831858407,
+   "f1": 0.8766637089618456
+  },
+  "organizations": {
+   "tp": 383,
+   "fp": 153,
+   "fn": 118,
+   "precision": 0.7145522388059702,
+   "recall": 0.7644710578842315,
+   "f1": 0.7386692381870781
+  },
+  "locations": {
+   "tp": 621,
+   "fp": 141,
+   "fn": 119,
+   "precision": 0.8149606299212598,
+   "recall": 0.8391891891891892,
+   "f1": 0.8268974700399467
+  },
+  "misc": {
+   "tp": 547,
+   "fp": 222,
+   "fn": 204,
+   "precision": 0.7113133940182055,
+   "recall": 0.7283621837549934,
+   "f1": 0.7197368421052631
+  }
+ },
+ "split": "val",
+ "generation": {
+  "batch_size": 32,
+  "new_tokens": 30334,
+  "seconds": 43.0,
+  "tokens_per_second": 705.8,
+  "mean_new_tokens": 30.3,
+  "peak_vram_gib_allocated": 3.68
+ }
+}

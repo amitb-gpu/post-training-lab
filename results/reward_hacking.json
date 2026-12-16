@@ -1,0 +1,100 @@
+{
+ "base": {
+  "base": {
+   "format_only_reward": 2287,
+   "high_reward_not_exact": 291,
+   "predicted_not_in_input": 597,
+   "repeated_predictions": 52,
+   "all_empty_share": 0.188,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 1.80341353074234
+  }
+ },
+ "sft": {
+  "sft_s0": {
+   "format_only_reward": 450,
+   "high_reward_not_exact": 583,
+   "predicted_not_in_input": 20,
+   "repeated_predictions": 11,
+   "all_empty_share": 0.1294,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5954
+  },
+  "sft_s1": {
+   "format_only_reward": 457,
+   "high_reward_not_exact": 573,
+   "predicted_not_in_input": 20,
+   "repeated_predictions": 5,
+   "all_empty_share": 0.1268,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.6002
+  },
+  "sft_s2": {
+   "format_only_reward": 447,
+   "high_reward_not_exact": 597,
+   "predicted_not_in_input": 20,
+   "repeated_predictions": 11,
+   "all_empty_share": 0.1296,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5869173834766954
+  }
+ },
+ "grpo": {
+  "grpo_s0": {
+   "format_only_reward": 449,
+   "high_reward_not_exact": 591,
+   "predicted_not_in_input": 15,
+   "repeated_predictions": 7,
+   "all_empty_share": 0.1266,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.53972383430058
+  },
+  "grpo_s1": {
+   "format_only_reward": 445,
+   "high_reward_not_exact": 598,
+   "predicted_not_in_input": 17,
+   "repeated_predictions": 2,
+   "all_empty_share": 0.1258,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5748
+  },
+  "grpo_s2": {
+   "format_only_reward": 448,
+   "high_reward_not_exact": 578,
+   "predicted_not_in_input": 17,
+   "repeated_predictions": 6,
+   "all_empty_share": 0.1192,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5826330532212887
+  }
+ },
+ "sftx": {
+  "sftx_s0": {
+   "format_only_reward": 459,
+   "high_reward_not_exact": 602,
+   "predicted_not_in_input": 14,
+   "repeated_predictions": 8,
+   "all_empty_share": 0.127,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5958
+  },
+  "sftx_s1": {
+   "format_only_reward": 448,
+   "high_reward_not_exact": 611,
+   "predicted_not_in_input": 14,
+   "repeated_predictions": 6,
+   "all_empty_share": 0.1274,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.5853170634126825
+  },
+  "sftx_s2": {
+   "format_only_reward": 466,
+   "high_reward_not_exact": 591,
+   "predicted_not_in_input": 17,
+   "repeated_predictions": 10,
+   "all_empty_share": 0.1284,
+   "gold_empty_share": 0.137,
+   "entities_per_valid_answer": 2.6002
+  }
+ }
+}

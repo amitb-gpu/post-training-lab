@@ -147,7 +147,20 @@ rising reward curve alone proves nothing: measure on data the reward never saw.
   pass; more or cleaner supervised data is often the cheaper gain. The SFT-extra
   control in this repo tests exactly that trade.
 
-## 8. Ten interview questions
+## 8. What this run showed
+
+- SFT moved test micro F1 from 37.6 to 78.3. GRPO moved it to 79.1. The preregistered bar for
+  GRPO was +2.0; it got +0.8, so it failed, although all three seeds improved.
+- Training reward rose from about 0.79 to 0.83, KL stayed near 0.01 and answer length did not
+  move: a small, contained change in behaviour.
+- The share of prompts with no signal (all 8 samples scoring the same) rose from about 38% to
+  80%. After SFT the model is already consistent, so GRPO has little to contrast. A likely
+  reason for the small gain, not a tested one.
+- The extra-data control gained +0.25, so data alone does not explain GRPO's edge.
+- Interview one-liner: "RL gave a real but small gain that did not clear the bar I set, at about
+  twice the training time of the SFT that did the heavy lifting."
+
+## 9. Ten interview questions
 
 **1. What is LoRA and why does it save memory?**
 Freeze the weights, learn a low-rank correction `B·A` per layer. Gradients and
@@ -190,4 +203,6 @@ validation data. Only untouched data shows generalisation.
 
 **10. RL beat SFT by a point. Is that real?**
 Check the spread across seeds, a paired interval over test examples, whether the SFT
-baseline was tuned, and whether plain SFT on the same extra data does as well.
+baseline was tuned, and whether plain SFT on the same extra data does as well. Here the
+gain was 0.8 (interval 0.5 to 1.1), the same on every seed in direction, and larger than
+what the extra data bought; still below the 2-point bar.

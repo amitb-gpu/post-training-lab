@@ -15,7 +15,7 @@ from matplotlib.patches import FancyBboxPatch
 
 ARMS = [("base", "Base"), ("sft", "LoRA SFT"), ("grpo", "SFT + GRPO"), ("sftx", "SFT-extra (control)")]
 TYPES = ["persons", "organizations", "locations", "misc"]
-ERRORS = [("missed", "Missed"), ("hallucinated", "Hallucinated"), ("wrong_type", "Wrong type"),
+ERRORS = [("missed", "Missed"), ("hallucinated", "Extra entity"), ("wrong_type", "Wrong type"),
           ("wrong_span", "Wrong span"), ("broken_json", "Broken JSON")]
 
 # Validated palette (colour-blind safe); colour follows the model across every chart.
@@ -181,9 +181,9 @@ def tiles(s, facts, t):
     base, final = 100 * s["arms"]["base"]["micro_f1"]["mean"], 100 * s["arms"]["grpo"]["micro_f1"]["mean"]
     valid = 100 * s["arms"]["grpo"]["json_validity"]["mean"]
     cards = [(f"{base:.0f} → {final:.0f}", "micro F1, base → final", t["grpo"]),
-             (f"{valid:.1f}%", "answers that are valid JSON", t["sft"]),
+             (f"{valid:.2f}%", "answers that are valid JSON", t["sft"]),
              (f"{facts['trainable_share']:.1f}%", "of weights trained (LoRA)", t["sftx"]),
-             (f"{facts['train_hours']:.1f} h", "training time, one seed", t["series"][3])]
+             (f"{facts['train_hours']:.1f} h", "SFT + GRPO training time", t["series"][3])]
     for i, (number, label, colour) in enumerate(cards):
         ax.add_patch(FancyBboxPatch((i + 0.06, 0.1), 0.88, 0.8, boxstyle="round,pad=0,rounding_size=0.06",
                                     facecolor="none", edgecolor=t["grid"], linewidth=1.5))

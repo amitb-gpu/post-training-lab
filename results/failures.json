@@ -1,0 +1,1304 @@
+{
+ "base": {
+  "run": "base",
+  "failed_examples": 4206,
+  "by_primary_category": {
+   "hallucinated": 1293,
+   "missed": 1337,
+   "wrong_type": 1040,
+   "broken_json": 137,
+   "wrong_span": 399
+  },
+  "by_error_item": {
+   "hallucinated": 2612,
+   "missed": 6168,
+   "wrong_type": 1562,
+   "broken_json": 137,
+   "wrong_span": 559
+  },
+  "hallucinated_not_in_input": 556,
+  "sample": [
+   {
+    "id": "test-8191",
+    "category": "hallucinated",
+    "text": "EDTA , ethylenediaminetetraacetic acid , has four carboxyl groups and two amine groups that can act as electron pair donors , or Lewis bases .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "EDTA",
+      "carboxyl",
+      "amine",
+      "Lewis bases"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": [\"ethylenediaminetetraacetic acid\"]}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "misc",
+      "pred": "ethylenediaminetetraacetic acid",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "EDTA"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "carboxyl"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "amine"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "Lewis bases"
+     }
+    ]
+   },
+   {
+    "id": "test-16248",
+    "category": "missed",
+    "text": "The claim that secular humanism could be considered a religion for legal purposes was examined by the United States Court of Appeals for the Ninth Circuit in `` Peloza v. Capistrano School District `` , 37 F.3d 517 ( 9th Cir .",
+    "gold": {
+     "locations": [
+      "United States"
+     ],
+     "misc": [
+      "Peloza v. Capistrano School District"
+     ],
+     "organizations": [
+      "Court of Appeals for the Ninth Circuit"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": [\"Peloza v. Capistrano School District\"]}",
+    "errors": [
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Court of Appeals for the Ninth Circuit"
+     },
+     {
+      "category": "missed",
+      "type": "locations",
+      "gold": "United States"
+     }
+    ]
+   },
+   {
+    "id": "test-14422",
+    "category": "missed",
+    "text": "Ferdinand was then made Duke of Würzburg , a new state created for him from the old Bishopric of Würzburg , while remaining an Elector .",
+    "gold": {
+     "locations": [
+      "Würzburg"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Ferdinand"
+     ]
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Würzburg\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "missed",
+      "type": "persons",
+      "gold": "Ferdinand"
+     }
+    ]
+   },
+   {
+    "id": "test-1578",
+    "category": "hallucinated",
+    "text": "Published by Kodansha , it is serialized on `` Weekly Morning `` manga magazine and has been compiled into three volumes so far .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "Kodansha",
+      "Weekly Morning"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Japan\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Japan",
+      "in_text": false
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Kodansha"
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Weekly Morning"
+     }
+    ]
+   },
+   {
+    "id": "test-5589",
+    "category": "missed",
+    "text": "After its secretion , it remains in the extracellular matrix as an inactivated complex containing both the LTBP and the LAP which need to be further processed in order to release active TGF-β .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "LTBP",
+      "LAP",
+      "TGF-β"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "LTBP"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "LAP"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "TGF-β"
+     }
+    ]
+   },
+   {
+    "id": "test-8364",
+    "category": "hallucinated",
+    "text": "Jellick played in the Auckland Rugby League competition with the Glenora Bears club .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "Auckland Rugby League",
+      "Glenora Bears club"
+     ],
+     "persons": [
+      "Jellick"
+     ]
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Auckland\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Auckland",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "persons",
+      "gold": "Jellick"
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Auckland Rugby League"
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Glenora Bears club"
+     }
+    ]
+   },
+   {
+    "id": "test-27659",
+    "category": "hallucinated",
+    "text": "From this time aboriginal viewers have raised concern over the representation of the First Nations people , as Captain Vancouver physically stands triumphantly over the aboriginal men .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Captain Vancouver"
+     ]
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Canada\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Canada",
+      "in_text": false
+     },
+     {
+      "category": "missed",
+      "type": "persons",
+      "gold": "Captain Vancouver"
+     }
+    ]
+   },
+   {
+    "id": "test-26140",
+    "category": "wrong_span",
+    "text": "In January 2014 the Project for Excellence in Journalism was renamed the Pew Research Center 's Journalism Project .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "the Project for Excellence in Journalism",
+      "Journalism Project"
+     ],
+     "organizations": [
+      "Pew Research Center"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Pew Research Center\"], \"locations\": [], \"misc\": [\"Project for Excellence in Journalism\"]}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "misc",
+      "pred": "Project for Excellence in Journalism",
+      "gold": "the Project for Excellence in Journalism"
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "Journalism Project"
+     }
+    ]
+   },
+   {
+    "id": "test-25093",
+    "category": "broken_json",
+    "text": "Kishti Tomita ( born 19 November 1963 ) is a Swedish voice coach , TV personality and singer .",
+    "gold": {
+     "locations": [
+      "Swedish"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Kishti Tomita"
+     ]
+    },
+    "output": "{\"persons\":[\"Kishti Tomita\"], \"organizations\":[], \"locations\":[\"Sweden\"], \"misc\":[],\"tv\":\"TV personality\"}",
+    "errors": [
+     {
+      "category": "broken_json"
+     }
+    ]
+   },
+   {
+    "id": "test-25294",
+    "category": "wrong_span",
+    "text": "The Costești-Cetățuie Dacian fortress was a Dacian fortified town .",
+    "gold": {
+     "locations": [
+      "The Costești-Cetățuie Dacian fortress",
+      "Dacian"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Costești-Cetățuie\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "locations",
+      "pred": "Costești-Cetățuie",
+      "gold": "The Costești-Cetățuie Dacian fortress"
+     },
+     {
+      "category": "missed",
+      "type": "locations",
+      "gold": "Dacian"
+     }
+    ]
+   }
+  ]
+ },
+ "sft": {
+  "run": "sft_s0",
+  "failed_examples": 2207,
+  "by_primary_category": {
+   "wrong_type": 642,
+   "hallucinated": 604,
+   "missed": 293,
+   "wrong_span": 668
+  },
+  "by_error_item": {
+   "wrong_type": 841,
+   "hallucinated": 1205,
+   "missed": 938,
+   "wrong_span": 873
+  },
+  "hallucinated_not_in_input": 16,
+  "sample": [
+   {
+    "id": "test-6377",
+    "category": "wrong_span",
+    "text": "Roger of San Severino ( died December 1221 ) was the Archbishop of Benevento from 1179 until his death .",
+    "gold": {
+     "locations": [
+      "Benevento"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Roger of San Severino"
+     ]
+    },
+    "output": "{\"persons\": [\"Roger\"], \"organizations\": [], \"locations\": [\"San Severino\", \"Benevento\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Roger",
+      "gold": "Roger of San Severino"
+     },
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "San Severino",
+      "in_text": true
+     }
+    ]
+   },
+   {
+    "id": "test-10312",
+    "category": "wrong_span",
+    "text": "Born in Cape Town , South Africa , David Rosen was educated at Sea Point Boys High School .",
+    "gold": {
+     "locations": [
+      "Cape Town",
+      "South Africa"
+     ],
+     "misc": [],
+     "organizations": [
+      "Sea Point Boys High School"
+     ],
+     "persons": [
+      "David Rosen"
+     ]
+    },
+    "output": "{\"persons\": [\"David Rosen\"], \"organizations\": [\"Sea Point Boys High School\"], \"locations\": [\"Cape Town\", \"Africa\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "locations",
+      "pred": "Africa",
+      "gold": "South Africa"
+     }
+    ]
+   },
+   {
+    "id": "test-25183",
+    "category": "wrong_type",
+    "text": "Records of students at St Bartholomew 's Hospital date back to at least 1662 , although a purpose-built lecture theatre at the hospital was not built until 1791 , and it was n't until that 1822 the governors formally approved the provision of medical education within the hospital .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "St Bartholomew 's Hospital"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": [\"St Bartholomew 's Hospital\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "St Bartholomew 's Hospital",
+      "gold_type": "organizations"
+     }
+    ]
+   },
+   {
+    "id": "test-22333",
+    "category": "wrong_type",
+    "text": "A list of current and former MTV News on-site personalities .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "MTV News"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"MTV News\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "MTV News",
+      "gold_type": "misc"
+     }
+    ]
+   },
+   {
+    "id": "test-27781",
+    "category": "wrong_type",
+    "text": "Together with the Cerros Colorados Complex on the Neuquén River , they contribute ore than one-quarter of the total hydroelectric generation in the country .",
+    "gold": {
+     "locations": [
+      "Neuquén River"
+     ],
+     "misc": [
+      "Cerros Colorados Complex"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Cerros Colorados Complex\", \"Neuquén River\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "locations",
+      "pred": "Cerros Colorados Complex",
+      "gold_type": "misc"
+     }
+    ]
+   },
+   {
+    "id": "test-21899",
+    "category": "wrong_type",
+    "text": "Dever is also a member of the Alliance of Confessing Evangelicals where he leads the Alliance Forum .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Alliance Forum"
+     ],
+     "organizations": [
+      "Alliance of Confessing Evangelicals"
+     ],
+     "persons": [
+      "Dever"
+     ]
+    },
+    "output": "{\"persons\": [\"Dever\"], \"organizations\": [\"Alliance of Confessing Evangelicals\", \"Alliance Forum\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "Alliance Forum",
+      "gold_type": "misc"
+     }
+    ]
+   },
+   {
+    "id": "test-15256",
+    "category": "wrong_span",
+    "text": "The IBM 5100 in 1975 had a small CRT display and could be programmed in BASIC and APL .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "IBM 5100",
+      "CRT display",
+      "BASIC",
+      "APL"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": [\"IBM 5100\", \"CRT\", \"BASIC\", \"APL\"]}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "misc",
+      "pred": "CRT",
+      "gold": "CRT display"
+     }
+    ]
+   },
+   {
+    "id": "test-37",
+    "category": "wrong_span",
+    "text": "Gonu caused strong gusty winds and torrential rainfall along Pakistan 's Arabian Sea coast from Karachi to Gwadar .",
+    "gold": {
+     "locations": [
+      "Pakistan 's Arabian Sea coast",
+      "Karachi",
+      "Gwadar"
+     ],
+     "misc": [
+      "Gonu"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Pakistan\", \"Arabian Sea\", \"Karachi\", \"Gwadar\"], \"misc\": [\"Gonu\"]}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "locations",
+      "pred": "Pakistan",
+      "gold": "Pakistan 's Arabian Sea coast"
+     },
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Arabian Sea",
+      "in_text": true
+     }
+    ]
+   },
+   {
+    "id": "test-9385",
+    "category": "wrong_span",
+    "text": "In June 2019 , he was selected to represent the Papua New Guinea cricket team in the men 's tournament at the 2019 Pacific Games .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Pacific Games"
+     ],
+     "organizations": [
+      "Papua New Guinea"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Papua New Guinea cricket team\"], \"locations\": [], \"misc\": [\"2019 Pacific Games\"]}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "organizations",
+      "pred": "Papua New Guinea cricket team",
+      "gold": "Papua New Guinea"
+     },
+     {
+      "category": "wrong_span",
+      "type": "misc",
+      "pred": "2019 Pacific Games",
+      "gold": "Pacific Games"
+     }
+    ]
+   },
+   {
+    "id": "test-30718",
+    "category": "hallucinated",
+    "text": "Crvena zvezda is a part of the Adriatic Basketball Association and competes domestically in the ABA League and the Serbian League .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "Adriatic Basketball Association",
+      "ABA League",
+      "Serbian League"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Crvena zvezda\", \"Adriatic Basketball Association\", \"ABAL\", \"Serbian League\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "Crvena zvezda",
+      "in_text": true
+     },
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "ABAL",
+      "in_text": false
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "ABA League"
+     }
+    ]
+   }
+  ]
+ },
+ "grpo": {
+  "run": "grpo_s0",
+  "failed_examples": 2166,
+  "by_primary_category": {
+   "wrong_type": 606,
+   "hallucinated": 561,
+   "missed": 385,
+   "wrong_span": 611,
+   "broken_json": 3
+  },
+  "by_error_item": {
+   "wrong_type": 782,
+   "hallucinated": 1071,
+   "missed": 1029,
+   "wrong_span": 790,
+   "broken_json": 3
+  },
+  "hallucinated_not_in_input": 13,
+  "sample": [
+   {
+    "id": "test-6378",
+    "category": "wrong_type",
+    "text": "After `` RIP `` ceased publication , `` Rock Tales `` began running as a one-page true-stories comic strip on the inside back cover of each issue of `` Spin ( magazine ) '' , founded by Flynt riva l Bob Guccione Jr . , publisher of `` Penthouse Magazine `` .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Rock Tales"
+     ],
+     "organizations": [
+      "RIP",
+      "Spin",
+      "Penthouse Magazine"
+     ],
+     "persons": [
+      "Flynt",
+      "l Bob Guccione Jr ."
+     ]
+    },
+    "output": "{\"persons\": [\"Flynt riva\", \"Bob Guccione Jr .\"], \"organizations\": [\"Spin\", \"Penthouse Magazine\"], \"locations\": [], \"misc\": [\"RIP\", \"Rock Tales\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "RIP",
+      "gold_type": "organizations"
+     },
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Flynt riva",
+      "gold": "Flynt"
+     },
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Bob Guccione Jr .",
+      "gold": "l Bob Guccione Jr ."
+     }
+    ]
+   },
+   {
+    "id": "test-3943",
+    "category": "hallucinated",
+    "text": "Amongst other educational plans , the bid includes a proposal to build a Sports Museum and Library and the offer of six Singapore Olympic Scholarships annually for young athletes to attend the Singapore Sports School .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Sports Museum",
+      "Singapore Olympic Scholarships"
+     ],
+     "organizations": [
+      "Singapore Sports School"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Singapore Sports School\"], \"locations\": [], \"misc\": [\"Sports Museum\", \"Library\"]}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "misc",
+      "pred": "Library",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "Singapore Olympic Scholarships"
+     }
+    ]
+   },
+   {
+    "id": "test-6206",
+    "category": "wrong_type",
+    "text": "A kilometre along the South Loch Earn road is Edinample Castle , built by 'Black ' Duncan Campbell of Glenorchy in 1630 .",
+    "gold": {
+     "locations": [
+      "South Loch Earn",
+      "Edinample Castle",
+      "Glenorchy"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Duncan Campbell"
+     ]
+    },
+    "output": "{\"persons\": [\"Duncan Campbell\"], \"organizations\": [], \"locations\": [\"South Loch Earn road\", \"Glenorchy\"], \"misc\": [\"Edinample Castle\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "Edinample Castle",
+      "gold_type": "locations"
+     },
+     {
+      "category": "wrong_span",
+      "type": "locations",
+      "pred": "South Loch Earn road",
+      "gold": "South Loch Earn"
+     }
+    ]
+   },
+   {
+    "id": "test-32598",
+    "category": "missed",
+    "text": "Broccoliga is a variant of Mămăligă featuring a broccoli-polenta mixture suffused with cheddar cheese and herbs .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Broccoliga",
+      "Mămăligă",
+      "broccoli-polenta",
+      "cheddar cheese",
+      "herbs"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": [\"Broccoliga\", \"Mămăligă\", \"broccoli-polenta\", \"cheddar cheese\"]}",
+    "errors": [
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "herbs"
+     }
+    ]
+   },
+   {
+    "id": "test-20647",
+    "category": "wrong_type",
+    "text": "Hatch End is served by Northwick Park Hospital and specialists St Mark 's Hospital and the Royal National Orthopaedic Hospital , which are run by National Health Service .",
+    "gold": {
+     "locations": [
+      "Hatch End"
+     ],
+     "misc": [
+      "Northwick Park Hospital",
+      "St Mark 's Hospital",
+      "Royal National Orthopaedic Hospital"
+     ],
+     "organizations": [
+      "National Health Service"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"National Health Service\"], \"locations\": [], \"misc\": [\"Hatch End\", \"Northwick Park Hospital\", \"St Mark 's Hospital\", \"Royal National Orthopaedic Hospital\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "Hatch End",
+      "gold_type": "locations"
+     }
+    ]
+   },
+   {
+    "id": "test-4206",
+    "category": "hallucinated",
+    "text": "The India national cricket team toured New Zealand from 15 February to 12 March 1968 and played a four-match Test series against New Zealand .",
+    "gold": {
+     "locations": [
+      "India",
+      "New Zealand"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"India national cricket team\"], \"locations\": [\"New Zealand\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "India national cricket team",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "locations",
+      "gold": "India"
+     }
+    ]
+   },
+   {
+    "id": "test-19382",
+    "category": "wrong_span",
+    "text": "`` Beneath the Valley of The Rage `` was re-released by The Scream Factory in April 2008 in its complete four-issue format , allowing readers to complete the series for the first time .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Beneath the Valley of The Rage"
+     ],
+     "organizations": [
+      "Scream Factory"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"The Scream Factory\"], \"locations\": [], \"misc\": [\"Beneath the Valley of The Rage\"]}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "organizations",
+      "pred": "The Scream Factory",
+      "gold": "Scream Factory"
+     }
+    ]
+   },
+   {
+    "id": "test-7215",
+    "category": "hallucinated",
+    "text": "`` Gainard '' s eighth tour with the 6th Fleet ( August 1960-February 1961 ) was interrupted by 6 weeks of combat readiness operations with the Middle East forces in the Indian Ocean .",
+    "gold": {
+     "locations": [
+      "Indian Ocean"
+     ],
+     "misc": [],
+     "organizations": [
+      "Middle East forces"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"6th Fleet\"], \"locations\": [\"Middle East\", \"Indian Ocean\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "6th Fleet",
+      "in_text": true
+     },
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Middle East",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Middle East forces"
+     }
+    ]
+   },
+   {
+    "id": "test-17810",
+    "category": "hallucinated",
+    "text": "The Windjammer Classic tournament was founded in 2015 and has typically hosted one team from each conference outside Hockey East with the University of Vermont hosting .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Windjammer Classic"
+     ],
+     "organizations": [
+      "University of Vermont"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Hockey East\", \"University of Vermont\"], \"locations\": [], \"misc\": [\"Windjammer Classic\"]}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "Hockey East",
+      "in_text": true
+     }
+    ]
+   },
+   {
+    "id": "test-16199",
+    "category": "wrong_span",
+    "text": "During his leadership , Mesterházy stabilized the party which was `` in ruins '' after the supporters of Ferenc Gyurcsány left MSZP to form Democratic Coalition ( DK ) .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "MSZP",
+      "Democratic Coalition",
+      "DK"
+     ],
+     "persons": [
+      "Mesterházy",
+      "Gyurcsány"
+     ]
+    },
+    "output": "{\"persons\": [\"Mesterházy\", \"Ferenc Gyurcsány\"], \"organizations\": [\"MSZP\", \"Democratic Coalition\", \"DK\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Ferenc Gyurcsány",
+      "gold": "Gyurcsány"
+     }
+    ]
+   }
+  ]
+ },
+ "sftx": {
+  "run": "sftx_s0",
+  "failed_examples": 2208,
+  "by_primary_category": {
+   "wrong_type": 641,
+   "hallucinated": 606,
+   "missed": 292,
+   "wrong_span": 669
+  },
+  "by_error_item": {
+   "wrong_type": 838,
+   "hallucinated": 1159,
+   "missed": 890,
+   "wrong_span": 883
+  },
+  "hallucinated_not_in_input": 14,
+  "sample": [
+   {
+    "id": "test-25727",
+    "category": "missed",
+    "text": "It is considered by many to be the most right-wing grouping among the major factions , though it is Keynesian and Right liberal in general and pro-International cooperation .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [
+      "Right liberal"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Right liberal"
+     }
+    ]
+   },
+   {
+    "id": "test-1534",
+    "category": "wrong_type",
+    "text": "London also engaged in fund-raising on behalf of the Bund , the Yiddish-language revolutionary movement in regions with significant Jewish populations in the old Russian Empire .",
+    "gold": {
+     "locations": [
+      "London"
+     ],
+     "misc": [],
+     "organizations": [
+      "Bund",
+      "Russian Empire"
+     ],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"London\", \"Bund\", \"Yiddish-language\", \"Russian\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "locations",
+      "pred": "Bund",
+      "gold_type": "organizations"
+     },
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Yiddish-language",
+      "in_text": true
+     },
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Russian",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Russian Empire"
+     }
+    ]
+   },
+   {
+    "id": "test-12696",
+    "category": "hallucinated",
+    "text": "In 1628 , he bought the collection that the Duke of Mantua was forced to sell .",
+    "gold": {
+     "locations": [],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Duke of Mantua"
+     ]
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"Mantua\"], \"misc\": []}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "Mantua",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "persons",
+      "gold": "Duke of Mantua"
+     }
+    ]
+   },
+   {
+    "id": "test-19942",
+    "category": "wrong_type",
+    "text": "Chiam See Tong ( SPP ) announced on 9 March that he would seek his sixth term as MP for Potong Pasir SMC , and denied earlier speculations that he would retire or lead a team to contest a GRC .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "GRC"
+     ],
+     "organizations": [
+      "Potong Pasir SMC"
+     ],
+     "persons": [
+      "Chiam See Tong"
+     ]
+    },
+    "output": "{\"persons\": [\"Chiam See Tong\"], \"organizations\": [\"SPP\", \"Potong Pasir SMC\", \"GRC\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "GRC",
+      "gold_type": "misc"
+     },
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "SPP",
+      "in_text": true
+     }
+    ]
+   },
+   {
+    "id": "test-33622",
+    "category": "wrong_type",
+    "text": "Over the course of the war , Native American men fought across the world on all fronts , and were involved in many of the most critical battles involving American troops , including Iwo Jima —the site of Ira Hayes ' triumphant moment in the famous photograph of Raising the Flag on Iwo Jima with five of his fellow Marines—the invasion of Normandy , the liberation of the Philippines , the Battle of the Bulge , the liberation of Paris , and the liberation of Belgium .",
+    "gold": {
+     "locations": [
+      "American",
+      "Iwo Jima",
+      "Normandy",
+      "Philippines",
+      "Paris",
+      "Belgium"
+     ],
+     "misc": [
+      "Raising the Flag",
+      "Battle of the Bulge"
+     ],
+     "organizations": [],
+     "persons": [
+      "Ira Hayes"
+     ]
+    },
+    "output": "{\"persons\": [\"Ira Hayes\"], \"organizations\": [], \"locations\": [\"American\", \"Normandy\", \"Philippines\", \"Belgium\"], \"misc\": [\"Iwo Jima\", \"Flag\", \"Battle of the Bulge\", \"Paris\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "Iwo Jima",
+      "gold_type": "locations"
+     },
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "Paris",
+      "gold_type": "locations"
+     },
+     {
+      "category": "wrong_span",
+      "type": "misc",
+      "pred": "Flag",
+      "gold": "Raising the Flag"
+     }
+    ]
+   },
+   {
+    "id": "test-34601",
+    "category": "wrong_type",
+    "text": "She was regent of Spain during the Catalan Revolt and supported the Duke of Nochera against the Count-Duke of Olivares in favor of an honorable withdrawal from the Catalan Revolt .",
+    "gold": {
+     "locations": [
+      "Spain",
+      "Olivares"
+     ],
+     "misc": [
+      "Catalan Revolt"
+     ],
+     "organizations": [],
+     "persons": [
+      "Duke of Nochera",
+      "Count-Duke"
+     ]
+    },
+    "output": "{\"persons\": [\"Nochera\", \"Olivares\"], \"organizations\": [], \"locations\": [\"Spain\"], \"misc\": [\"Catalan Revolt\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "persons",
+      "pred": "Olivares",
+      "gold_type": "locations"
+     },
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Nochera",
+      "gold": "Duke of Nochera"
+     },
+     {
+      "category": "missed",
+      "type": "persons",
+      "gold": "Count-Duke"
+     }
+    ]
+   },
+   {
+    "id": "test-26270",
+    "category": "wrong_type",
+    "text": "The great majority of the 527 prisoners at Fort Jefferson when Grenfell arrived were Union Army privates whose most common transgression was desertion .",
+    "gold": {
+     "locations": [
+      "Fort Jefferson"
+     ],
+     "misc": [],
+     "organizations": [],
+     "persons": [
+      "Grenfell"
+     ]
+    },
+    "output": "{\"persons\": [\"Grenfell\"], \"organizations\": [\"Union Army\"], \"locations\": [], \"misc\": [\"Fort Jefferson\"]}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "misc",
+      "pred": "Fort Jefferson",
+      "gold_type": "locations"
+     },
+     {
+      "category": "hallucinated",
+      "type": "organizations",
+      "pred": "Union Army",
+      "in_text": true
+     }
+    ]
+   },
+   {
+    "id": "test-4912",
+    "category": "wrong_type",
+    "text": "Plant 42 is owned by Wright-Patterson Air Force Base and operated as a component of Edwards Air Force Base , which is 23 miles to the northeast .",
+    "gold": {
+     "locations": [],
+     "misc": [
+      "Plant 42",
+      "Wright-Patterson Air Force Base",
+      "Edwards Air Force Base"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [\"Plant 42\", \"Wright-Patterson Air Force Base\", \"Edwards Air Force Base\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "Plant 42",
+      "gold_type": "misc"
+     },
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "Wright-Patterson Air Force Base",
+      "gold_type": "misc"
+     },
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "Edwards Air Force Base",
+      "gold_type": "misc"
+     }
+    ]
+   },
+   {
+    "id": "test-31778",
+    "category": "hallucinated",
+    "text": "The plan was for Inter-City trains to be hauled by British Rail Class 86 locomotives which , until the line beyond Ipswich to Norwich was electrified , would changeover with the Class 47s at Ipswich ; this arrangement commenced from 1 May 1985 .",
+    "gold": {
+     "locations": [
+      "Ipswich",
+      "Norwich"
+     ],
+     "misc": [
+      "British Rail Class 86",
+      "Class 47s"
+     ],
+     "organizations": [],
+     "persons": []
+    },
+    "output": "{\"persons\": [], \"organizations\": [], \"locations\": [\"British\", \"Ipswich\", \"Norwich\"], \"misc\": [\"Inter-City\", \"Class 47s\"]}",
+    "errors": [
+     {
+      "category": "hallucinated",
+      "type": "locations",
+      "pred": "British",
+      "in_text": true
+     },
+     {
+      "category": "hallucinated",
+      "type": "misc",
+      "pred": "Inter-City",
+      "in_text": true
+     },
+     {
+      "category": "missed",
+      "type": "misc",
+      "gold": "British Rail Class 86"
+     }
+    ]
+   },
+   {
+    "id": "test-4485",
+    "category": "wrong_type",
+    "text": "At the Dominican chapter held in 1580 , he was the preferred candidate of Cardinal Bonelli for Master of the Order of Preachers .",
+    "gold": {
+     "locations": [
+      "Dominican"
+     ],
+     "misc": [],
+     "organizations": [
+      "Order of Preachers"
+     ],
+     "persons": [
+      "Cardinal Bonelli"
+     ]
+    },
+    "output": "{\"persons\": [\"Bonelli\"], \"organizations\": [\"Dominican\"], \"locations\": [], \"misc\": []}",
+    "errors": [
+     {
+      "category": "wrong_type",
+      "type": "organizations",
+      "pred": "Dominican",
+      "gold_type": "locations"
+     },
+     {
+      "category": "wrong_span",
+      "type": "persons",
+      "pred": "Bonelli",
+      "gold": "Cardinal Bonelli"
+     },
+     {
+      "category": "missed",
+      "type": "organizations",
+      "gold": "Order of Preachers"
+     }
+    ]
+   }
+  ]
+ }
+}
