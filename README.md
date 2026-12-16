@@ -249,3 +249,9 @@ interview questions.
 
 One small model, one dataset, one task, one GPU, and light tuning. A null-ish GRPO result here says
 little about GRPO elsewhere. Full list: [LIMITATIONS.md](LIMITATIONS.md).
+
+## License
+
+The code and documents are [MIT licensed](LICENSE). Sentences and labels quoted from Few-NERD in
+`results/` and in this README remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
+the Qwen base model is Apache-2.0 and is not included here.
