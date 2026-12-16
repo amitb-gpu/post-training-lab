@@ -1,0 +1,24 @@
+{
+  "dataset": "DFKI-SLT/few-nerd",
+  "revision": "205f3e9c9f3577ea2561d43f2f62dc249ab92d5b",
+  "license": "CC-BY-SA-4.0",
+  "seed": 13,
+  "splits": {
+    "test": {
+      "n": 5000,
+      "sha256": "54e70d57dc092cb706af8733f3c6545a23cdaf45d79cfd38949b413a7bbc005a"
+    },
+    "val": {
+      "n": 1000,
+      "sha256": "72cc4c131dc5f2dff9f3be9c44ccf10f2f13c354b431ec5b66cc43c941a2d620"
+    },
+    "sft_train": {
+      "n": 20000,
+      "sha256": "34eaaeb6d40a5bdb51d2e79c2f0320703f1d5c49a4fd6b6a0acc7f637c559cb4"
+    },
+    "grpo_train": {
+      "n": 5000,
+      "sha256": "2d4741672f0e09bee57906533ce0e9b5b2aad119d12d9ff2e4c336bb45094625"
+    }
+  }
+}
